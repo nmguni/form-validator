@@ -16,11 +16,11 @@ form.addEventListener("submit", (e) => {
 
    if (isRequireValid) {
       const isUsernameValid = checkLength(username, 3, 15)
-      const isemailValid = checkEmail(email)
+      const isEmailValid = checkEmail(email)
       const isPasswordValid = checkLength(password, 6, 25)
       const isPasswordMatch = checkPasswordsMatch(password, confirmPassword)
 
-      isFormValid = isUsernameValid && isEmailValid && isPasswordValid && isPasswordsMatch;
+      isFormValid = isUsernameValid && isEmailValid && isPasswordValid && isPasswordMatch;
    }
 
    if (isFormValid) {
@@ -70,11 +70,11 @@ function checkLength(input, min, max) {
 }
 
 
-function checkRequired(inputArry) {
+function checkRequired(inputArray) {
 
    let isValid = true;
 
-   inputArry.forEach(input => {
+   inputArray.forEach(input => {
       if (input.value.trim() === "") {
          showError(input, `${formatFieldName(input)} is requided `)
          isValid = false
